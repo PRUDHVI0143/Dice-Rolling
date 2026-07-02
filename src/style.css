@@ -1,0 +1,228 @@
+:root {
+    --bg-color: #1a100c;
+    --table-color: #2b4f31; /* Green felt casino table */
+    --wood-light: #e6c280;
+    --wood-dark: #b88d44;
+    --wood-border: #8b5a2b;
+    --dot-color: #2a1608;
+    --text-main: #fefae0;
+    --text-sub: #dda15e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    /* Rich green felt background */
+    background: radial-gradient(circle at center, #355e3b 0%, #172a1a 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Add a subtle felt texture overlay to background */
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.08"/></svg>');
+    pointer-events: none;
+    z-index: -1;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 4rem;
+    background: rgba(30, 20, 15, 0.85); /* Dark wood panel */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 3px solid #4a3018;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 
+                inset 0 2px 10px rgba(255, 255, 255, 0.05);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--wood-light);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.header p {
+    color: var(--text-sub);
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.dice-wrapper {
+    perspective: 1200px;
+    display: flex;
+    gap: 6rem;
+    margin-bottom: 4rem;
+}
+
+.dice {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: rotateX(15deg) rotateY(-15deg); /* initial state */
+}
+
+.face {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    /* Simulated wood grain using linear gradients */
+    background: linear-gradient(135deg, var(--wood-light) 0%, #d4a363 50%, var(--wood-dark) 100%);
+    border: 3px solid var(--wood-border);
+    border-radius: 12px; /* Wood blocks usually have sharper corners */
+    box-shadow: inset 0 0 15px rgba(100, 60, 20, 0.4), 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: grid;
+    grid-template-areas:
+        "top-left . top-right"
+        "center-left center center-right"
+        "bottom-left . bottom-right";
+    padding: 18px;
+}
+
+/* Additional wood grain effect inside the face */
+.face::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background-image: 
+        linear-gradient(45deg, transparent 48%, rgba(139, 90, 43, 0.1) 50%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, rgba(139, 90, 43, 0.1) 50%, transparent 52%);
+    background-size: 20px 20px;
+    pointer-events: none;
+}
+
+.dot {
+    width: 22px; /* Slightly larger dots for a wooden feel */
+    height: 22px;
+    background: var(--dot-color);
+    border-radius: 50%;
+    /* Burned wood effect */
+    box-shadow: inset 2px 3px 6px rgba(0, 0, 0, 0.8), 
+                0 1px 1px rgba(255, 255, 255, 0.2);
+    justify-self: center;
+    align-self: center;
+    z-index: 1; /* Keep dots above the grain */
+}
+
+.center { grid-area: center; }
+.top-left { grid-area: top-left; }
+.top-right { grid-area: top-right; }
+.bottom-left { grid-area: bottom-left; }
+.bottom-right { grid-area: bottom-right; }
+.center-left { grid-area: center-left; }
+.center-right { grid-area: center-right; }
+
+/* 3D Rotations */
+.front  { transform: translateZ(60px); }
+.back   { transform: rotateY(180deg) translateZ(60px); }
+.right  { transform: rotateY(90deg) translateZ(60px); }
+.left   { transform: rotateY(-90deg) translateZ(60px); }
+.top    { transform: rotateX(90deg) translateZ(60px); }
+.bottom { transform: rotateX(-90deg) translateZ(60px); }
+
+.controls {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.roll-btn {
+    position: relative;
+    padding: 1rem 3.5rem;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #a67c52, #8b5a2b);
+    border: 2px solid #5a3a1b;
+    border-radius: 8px; /* Wood blocks theme, less rounded */
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 0 #5a3a1b, 0 10px 20px rgba(0, 0, 0, 0.4);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.roll-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, #bc9062, #a67c52);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 1;
+}
+
+.roll-btn span {
+    position: relative;
+    z-index: 2;
+    letter-spacing: 1px;
+}
+
+.roll-btn:hover {
+    transform: translateY(2px);
+    box-shadow: 0 4px 0 #5a3a1b, 0 8px 15px rgba(0, 0, 0, 0.4);
+}
+
+.roll-btn:hover::before {
+    opacity: 1;
+}
+
+.roll-btn:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #5a3a1b, 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.roll-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 6px 0 #5a3a1b;
+}
+
+.result-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--wood-light);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+    min-height: 2rem;
+    transition: all 0.3s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.pulse-anim {
+    animation: pulse 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
